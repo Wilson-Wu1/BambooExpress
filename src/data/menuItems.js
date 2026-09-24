@@ -561,6 +561,12 @@ export const MENU_SECTIONS = [
         "en": "Mixed Vegetable Chicken or Beef Chow Mein",
         "zh": "雜菜雞或牛肉炒麵",
         "price": "$15.75"
+      },
+      {
+        "en": "Beef w/ Bok Choy on Rice Noodles",
+        "zh": "時菜牛肉河",
+        "imageSrc": "/menu-photos/CANTONESE%20CHOW%20MEIN/beef_with_bok_choy_on_rice_noodles.jpg",
+        "imageAlt": "Beef with bok choy on rice noodles in a brown sauce, in a white takeout container."
       }
     ]
   },
@@ -1552,6 +1558,12 @@ export const MENU_SECTIONS = [
         "en": "Deluxe Vegetables w/ Oyster Sauce",
         "zh": "蠔油四寶蔬",
         "price": "$17.25"
+      },
+      {
+        "en": "Garlic Green Beans",
+        "zh": "蒜蓉四季豆",
+        "imageSrc": "/menu-photos/VEGETARIAN/garlic_green_beans.jpg",
+        "imageAlt": "Garlic green beans with minced garlic in a white bowl."
       }
     ]
   },
