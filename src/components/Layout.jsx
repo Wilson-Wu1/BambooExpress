@@ -24,7 +24,7 @@ import { MdPhone } from 'react-icons/md'
 import { Link as RouterLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { MotionBox } from '../lib/chakra-motion'
 import { EASE_OUT } from '../lib/motion-presets'
-import { ClosureBanner } from './ClosureBanner'
+import { HolidayBanner } from './HolidayBanner'
 import { NavLinks } from './NavLinks'
 import { SiteFooter } from './SiteFooter'
 
@@ -74,7 +74,7 @@ export function Layout() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: reduceMotion ? 0 : 0.42, ease: EASE_OUT }}
       >
-        <ClosureBanner />
+        <HolidayBanner />
         <Box px={4}>
           <Container maxW="7xl" py={{ base: 1, md: 3 }}>
             <Flex align="center" justify="space-between" gap={4} minW={0}>

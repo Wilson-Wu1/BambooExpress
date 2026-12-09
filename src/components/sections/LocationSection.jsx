@@ -14,6 +14,7 @@ import { useReducedMotion } from 'framer-motion'
 import { GiChopsticks } from 'react-icons/gi'
 import { MdLocationOn, MdPhone } from 'react-icons/md'
 import { Link as RouterLink } from 'react-router-dom'
+import { holidayHours } from '../../data/holidayHours'
 import { MotionBox } from '../../lib/chakra-motion'
 import { EASE_OUT, revealViewport } from '../../lib/motion-presets'
 
@@ -127,6 +128,43 @@ export function LocationSection() {
 
             {/* Details */}
             <VStack align="stretch" flex={{ lg: '1' }} gap={6} minW={0}>
+              <MotionBox
+                id="holiday-hours"
+                scrollMarginTop={{ base: '11rem', md: '9rem' }}
+                bg="green.50"
+                borderRadius="lg"
+                borderWidth="1px"
+                borderColor="green.200"
+                boxShadow="sm"
+                p={{ base: 5, md: 6 }}
+                variants={blockVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={revealViewport}
+              >
+                <Text fontWeight="bold" fontSize="lg" mb={4} textAlign="center" color="green.800">
+                  Holiday Hours
+                </Text>
+                <VStack align="stretch" gap={0} separator={<Separator />}>
+                  {holidayHours.map((row) => (
+                    <Flex key={row.date} py={3} justify="space-between" align="center" gap={4} wrap="wrap">
+                      <Text fontWeight="medium" color="fg">
+                        {row.date}
+                      </Text>
+                      {row.closed ? (
+                        <Badge colorPalette="red" variant="subtle" size="md" px={2.5} py={0.5} borderRadius="full">
+                          Closed
+                        </Badge>
+                      ) : (
+                        <Text color="fg.muted" fontSize="sm" textAlign="right">
+                          {row.hours}
+                        </Text>
+                      )}
+                    </Flex>
+                  ))}
+                </VStack>
+              </MotionBox>
+
               <MotionBox
                 bg="bg"
                 borderRadius="lg"
