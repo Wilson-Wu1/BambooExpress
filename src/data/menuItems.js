@@ -1607,6 +1607,12 @@ export const MENU_SECTIONS = [
         "en": "Canned Pop",
         "zh": "罐裝汽水",
         "price": "$1.95"
+      },
+      {
+        "num": "209",
+        "en": "Garlic Sauce",
+        "zh": "",
+        "price": "(S) $3.25 · (L) $4.25"
       }
     ]
   }

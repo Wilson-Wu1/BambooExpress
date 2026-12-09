@@ -48,22 +48,22 @@ export function LocationSection() {
   }
 
   return (
-    <Box as="section" id="location" scrollMarginTop="5rem" py={{ base: 12, md: 16 }} px={4} bg="bg">
+    <Box as="section" id="location" scrollMarginTop="5rem" py={{ base: 8, md: 6 }} px={4} bg="bg">
       <Container maxW="7xl">
-        <VStack align="stretch" gap={{ base: 8, md: 10 }}>
+        <VStack align="stretch" gap={5}>
           <MotionBox
             variants={blockVariants}
             initial="hidden"
             whileInView="visible"
             viewport={revealViewport}
           >
-            <VStack align="stretch" gap={4}>
-              <Heading as="h2" size="2xl" fontWeight="bold">
+            <VStack align="stretch" gap={{ base: 3, md: 2 }}>
+              <Heading as="h2" size={{ base: "2xl", md: "xl" }} fontWeight="bold">
                 Location & Hours
               </Heading>
 
-              <VStack align="stretch" gap={4}>
-                <Flex align="flex-start" gap={3}>
+              <VStack align="stretch" gap={{ base: 3, md: 2 }}>
+                <Flex align="flex-start" gap={3} fontSize="lg">
                   <Box color="green.700" mt={0.5} flexShrink={0} lineHeight={0}>
                     <MdLocationOn size={22} aria-hidden />
                   </Box>
@@ -79,7 +79,7 @@ export function LocationSection() {
                     {ADDRESS}
                   </Link>
                 </Flex>
-                <Flex align="center" gap={3}>
+                <Flex align="center" gap={3} fontSize="lg">
                   <Box color="green.700" flexShrink={0} lineHeight={0}>
                     <MdPhone size={20} aria-hidden />
                   </Box>
@@ -93,7 +93,7 @@ export function LocationSection() {
 
           <Flex
             direction={{ base: 'column', lg: 'row' }}
-            gap={{ base: 8, lg: 10 }}
+            gap={5}
             align={{ lg: 'stretch' }}
           >
             {/* Map */}
@@ -107,7 +107,7 @@ export function LocationSection() {
               borderColor="border"
               boxShadow="sm"
               bg="bg"
-              h={{ base: '280px', sm: '340px', lg: 'auto' }}
+              h={{ base: '240px', sm: '280px', lg: 'auto' }}
               alignSelf={{ lg: 'stretch' }}
               variants={blockVariants}
               initial="hidden"
@@ -128,7 +128,7 @@ export function LocationSection() {
             </MotionBox>
 
             {/* Details */}
-            <VStack align="stretch" flex={{ lg: '1' }} gap={6} minW={0}>
+            <VStack align="stretch" flex={{ lg: '1' }} gap={5} minW={0}>
               {holidayRows.length > 0 && (
               <MotionBox
                 id="holiday-hours"
@@ -138,13 +138,13 @@ export function LocationSection() {
                 borderWidth="1px"
                 borderColor="green.200"
                 boxShadow="sm"
-                p={{ base: 5, md: 6 }}
+                p={{ base: 4, md: 3 }}
                 variants={blockVariants}
                 initial="hidden"
                 whileInView="visible"
                 viewport={revealViewport}
               >
-                <Text fontWeight="bold" fontSize="lg" mb={4} textAlign="center" color="green.800">
+                <Text fontWeight="bold" fontSize="md" mb={1} textAlign="center" color="green.800">
                   Holiday Hours
                 </Text>
                 <VStack align="stretch" gap={0} separator={<Separator />}>
@@ -174,13 +174,13 @@ export function LocationSection() {
                 borderWidth="1px"
                 borderColor="border"
                 boxShadow="sm"
-                p={{ base: 5, md: 6 }}
+                p={{ base: 4, md: 3 }}
                 variants={blockVariants}
                 initial="hidden"
                 whileInView="visible"
                 viewport={revealViewport}
               >
-                <Text fontWeight="bold" fontSize="lg" mb={4} textAlign="center" color="fg">
+                <Text fontWeight="bold" fontSize="md" mb={1} textAlign="center" color="fg">
                   Our Hours
                 </Text>
                 <VStack align="stretch" gap={0} separator={<Separator />}>
@@ -212,8 +212,8 @@ export function LocationSection() {
               <Flex direction={{ base: 'column', sm: 'row' }} gap={3} w="full">
                 <Button
                   asChild
-                  size="lg"
-                  minH="48px"
+                  size="md"
+                  minH={{ base: "48px", md: "40px" }}
                   flex={{ sm: 1 }}
                   fontWeight="semibold"
                   bg="green.700"
@@ -235,8 +235,8 @@ export function LocationSection() {
                 </Button>
                 <Button
                   asChild
-                  size="lg"
-                  minH="48px"
+                  size="md"
+                  minH={{ base: "48px", md: "40px" }}
                   flex={{ sm: 1 }}
                   fontWeight="semibold"
                   bg="white"

@@ -75,7 +75,7 @@ function PopularDishCard({ num, en, zh, price, menuSectionId, imageSrc, imageAlt
         <Box mt="auto" pt={1}>
           <Box
             as={RouterLink}
-            to={`/menu#${menuSectionId}`}
+            to={`/menu${num ? `?dish=${encodeURIComponent(num)}` : ''}#${menuSectionId}`}
             fontSize="sm"
             fontWeight="medium"
             color="green.700"

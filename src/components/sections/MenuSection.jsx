@@ -39,6 +39,7 @@ import {
 } from '@chakra-ui/react'
 import { MdClose, MdList, MdPhotoCamera, MdPictureAsPdf, MdSearch } from 'react-icons/md'
 import { PiPepperLight } from 'react-icons/pi'
+import { useLocation, useSearchParams } from 'react-router-dom'
 import { MENU_SECTION_NOTES, MENU_SECTIONS } from '../../data/menuItems'
 import { resolveMenuItemImage } from '../../utils/menuPhotos'
 
@@ -185,7 +186,7 @@ function splitMenuPriceRows(price) {
   return price.split(PRICE_SPLIT_RE).map((s) => s.trim()).filter(Boolean)
 }
 
-function MenuItemCard({ num, zh, en, price, spicy, imageSrc, imageAlt, showPhotoInline = false, hideChinese = false }) {
+function MenuItemCard({ num, zh, en, price, spicy, imageSrc, imageAlt, showPhotoInline = false, hideChinese = false, highlighted = false }) {
   const hasPhoto = Boolean(imageSrc && imageAlt)
   const [photoOpen, setPhotoOpen] = useState(false)
   const photoExpandInline = useBreakpointValue({ base: true, md: false }) ?? false
@@ -216,17 +217,22 @@ function MenuItemCard({ num, zh, en, price, spicy, imageSrc, imageAlt, showPhoto
   return (
     <>
       <Box
-        bg="bg"
         borderRadius="lg"
         borderWidth="1px"
-        borderColor="border"
+        borderColor={highlighted ? 'green.600' : 'border'}
+        boxShadow={highlighted ? '0 0 0 3px var(--chakra-colors-green-300)' : undefined}
+        bg={highlighted ? 'green.50' : 'bg'}
+        data-menu-num={num || undefined}
+        data-dish-highlighted={highlighted ? '' : undefined}
+        animation={highlighted ? 'dish-highlight-glow 0.9s ease-in-out 3' : undefined}
         p={{ base: 4, md: 4 }}
         h="full"
         display="flex"
         flexDirection="column"
         textAlign="left"
         w="full"
-        transition={hasPhoto ? 'border-color 0.2s ease, box-shadow 0.2s ease' : undefined}
+        transition="border-color 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease"
+
         _hover={hasPhoto ? { borderColor: 'green.200', boxShadow: 'sm' } : undefined}
         cursor={hasPhoto ? 'pointer' : undefined}
         onClick={hasPhoto ? activatePhoto : undefined}
@@ -999,6 +1005,11 @@ function SectionNavList({ activeSectionId, onPick, hideChinese = false }) {
 }
 
 function MenuSectionPanel({ section, hideChinese = false }) {
+  const [searchParams] = useSearchParams()
+  const dishParam = searchParams.get('dish')
+  const hashSectionId = useLocation().hash.replace(/^#/, '')
+  const highlightNum = dishParam
+
   if (!section) {
     return null
   }
@@ -1055,6 +1066,7 @@ function MenuSectionPanel({ section, hideChinese = false }) {
                 imageAlt={imageAlt}
                 showPhotoInline={section.id === 'highlights'}
                 hideChinese={hideChinese}
+                highlighted={Boolean(highlightNum) && item.num === highlightNum && section.id === hashSectionId}
               />
             )
           })}
@@ -1183,6 +1195,8 @@ export function MenuSection({ hideChinese = false }) {
   const menuStickyToolbarRef = useRef(null)
   /** Header offset + sticky toolbar height (px); desktop sidebar `top` / `maxH` so nav clears the search bar. */
   const [desktopNavStickyInsetPx, setDesktopNavStickyInsetPx] = useState(null)
+  /** Live height of the sticky site header (includes the holiday banner when shown). */
+  const [headerHeightPx, setHeaderHeightPx] = useState(null)
 
   const pauseScrollSpyAfterNav = useCallback(() => {
     scrollSpySuspendedRef.current = true
@@ -1207,6 +1221,16 @@ export function MenuSection({ hideChinese = false }) {
   }, [])
 
   useLayoutEffect(() => {
+    const header = document.querySelector('header')
+    if (!header || typeof ResizeObserver === 'undefined') return undefined
+    const update = () => setHeaderHeightPx(header.offsetHeight)
+    const ro = new ResizeObserver(update)
+    ro.observe(header)
+    update()
+    return () => ro.disconnect()
+  }, [])
+
+  useLayoutEffect(() => {
     const toolbar = menuStickyToolbarRef.current
     if (!toolbar || typeof ResizeObserver === 'undefined') return undefined
 
@@ -1216,7 +1240,7 @@ export function MenuSection({ hideChinese = false }) {
         setDesktopNavStickyInsetPx(null)
         return
       }
-      setDesktopNavStickyInsetPx(MENU_STICKY_TOOLBAR_TOP_MD_PX + toolbar.offsetHeight)
+      setDesktopNavStickyInsetPx((headerHeightPx ?? MENU_STICKY_TOOLBAR_TOP_MD_PX) + toolbar.offsetHeight)
     }
 
     const ro = new ResizeObserver(() => update())
@@ -1228,7 +1252,7 @@ export function MenuSection({ hideChinese = false }) {
       ro.disconnect()
       mq.removeEventListener('change', update)
     }
-  }, [])
+  }, [headerHeightPx])
 
   useEffect(() => {
     const applyHash = () => {
@@ -1390,33 +1414,6 @@ export function MenuSection({ hideChinese = false }) {
               </Heading>
              
             </Box>
-            <Button
-              asChild
-              size="lg"
-              minH="48px"
-              fontWeight="semibold"
-              variant="outline"
-              borderColor="green.700"
-              color="green.700"
-              bg="green.50"
-              _hover={{ bg: 'green.100', borderColor: 'green.800', color: 'green.800' }}
-              alignSelf={{ base: 'stretch', md: 'center' }}
-            >
-              <Box
-                as="a"
-                href="/bamboo-menu.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                display="inline-flex"
-                alignItems="center"
-                gap={2}
-              >
-                <Box as="span" lineHeight={0} aria-hidden>
-                  <MdPictureAsPdf size={20} />
-                </Box>
-                View Full Menu
-              </Box>
-            </Button>
           </Flex>
 
           <Box
@@ -1424,7 +1421,7 @@ export function MenuSection({ hideChinese = false }) {
             id="menu-sticky-toolbar"
             position="sticky"
             zIndex={11}
-            top={{ base: '52px', md: MENU_STICKY_TOOLBAR_TOP_MD }}
+            top={headerHeightPx != null ? `${headerHeightPx}px` : { base: '52px', md: MENU_STICKY_TOOLBAR_TOP_MD }}
             mx={{ base: -8, md: 0 }}
             px={{ base: 4, md: 0 }}
             pt={{ base: 2, md: 2 }}
@@ -1435,7 +1432,8 @@ export function MenuSection({ hideChinese = false }) {
             borderColor="border"
           >
             <VStack align="stretch" gap={{ base: 1, md: 0 }}>
-              <FieldRoot maxW={{ base: 'full', md: '36rem' }} px={{ base: 4, md: 0 }}>
+              <Flex align="flex-start" gap={2} px={{ base: 4, md: 0 }}>
+              <FieldRoot maxW={{ base: 'full', md: '36rem' }} flex="1" minW={0}>
                 <InputGroup
                   startElement={
                     <Box as="span" lineHeight={0} color="fg.muted" aria-hidden>
@@ -1475,6 +1473,40 @@ export function MenuSection({ hideChinese = false }) {
                   </Text>
                 ) : null}
               </FieldRoot>
+                <Button
+                  asChild
+                  size="md"
+                  flexShrink={0}
+                  ml="auto"
+                  fontWeight="semibold"
+                  variant="outline"
+                  borderColor="green.700"
+                  color="green.700"
+                  bg="green.50"
+                  _hover={{ bg: 'green.100', borderColor: 'green.800', color: 'green.800' }}
+                >
+                  <Box
+                    as="a"
+                    href="/bamboo-menu.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    display="inline-flex"
+                    alignItems="center"
+                    gap={2}
+                    aria-label="View full menu (PDF)"
+                  >
+                    <Box as="span" lineHeight={0} aria-hidden>
+                      <MdPictureAsPdf size={20} />
+                    </Box>
+                    <Box as="span" display={{ base: 'none', sm: 'inline' }}>
+                      View Full Menu
+                    </Box>
+                    <Box as="span" display={{ base: 'inline', sm: 'none' }}>
+                      Full Menu
+                    </Box>
+                  </Box>
+                </Button>
+              </Flex>
 
               <SectionJumpStrip activeSectionId={sectionNavActiveId} onPick={pickSection} hideChinese={hideChinese} />
             </VStack>
