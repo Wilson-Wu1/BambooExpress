@@ -14,7 +14,7 @@ import { useReducedMotion } from 'framer-motion'
 import { GiChopsticks } from 'react-icons/gi'
 import { MdLocationOn, MdPhone } from 'react-icons/md'
 import { Link as RouterLink } from 'react-router-dom'
-import { holidayHours } from '../../data/holidayHours'
+import { getUpcomingHolidayHours } from '../../data/holidayHours'
 import { MotionBox } from '../../lib/chakra-motion'
 import { EASE_OUT, revealViewport } from '../../lib/motion-presets'
 
@@ -39,6 +39,7 @@ const hoursRows = [
 ]
 
 export function LocationSection() {
+  const holidayRows = getUpcomingHolidayHours()
   const reduceMotion = useReducedMotion()
   const revealTransition = { duration: reduceMotion ? 0 : 0.5, ease: EASE_OUT }
   const blockVariants = {
@@ -128,6 +129,7 @@ export function LocationSection() {
 
             {/* Details */}
             <VStack align="stretch" flex={{ lg: '1' }} gap={6} minW={0}>
+              {holidayRows.length > 0 && (
               <MotionBox
                 id="holiday-hours"
                 scrollMarginTop={{ base: '11rem', md: '9rem' }}
@@ -146,7 +148,7 @@ export function LocationSection() {
                   Holiday Hours
                 </Text>
                 <VStack align="stretch" gap={0} separator={<Separator />}>
-                  {holidayHours.map((row) => (
+                  {holidayRows.map((row) => (
                     <Flex key={row.date} py={3} justify="space-between" align="center" gap={4} wrap="wrap">
                       <Text fontWeight="medium" color="fg">
                         {row.date}
@@ -164,6 +166,7 @@ export function LocationSection() {
                   ))}
                 </VStack>
               </MotionBox>
+              )}
 
               <MotionBox
                 bg="bg"

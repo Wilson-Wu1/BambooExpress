@@ -2,7 +2,7 @@ import { Box, Button, Container, Flex, Text } from '@chakra-ui/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { MdKeyboardArrowDown } from 'react-icons/md'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { holidayHours } from '../data/holidayHours'
+import { getUpcomingHolidayHours } from '../data/holidayHours'
 
 const HOLIDAY_HOURS_ID = 'holiday-hours'
 const CREAM = '#FFF8E7'
@@ -118,6 +118,10 @@ function useScrollEdges() {
 
 export function HolidayBanner() {
   const { ref: listRef, update: updateEdges, maskStyle } = useScrollEdges()
+  const items = getUpcomingHolidayHours()
+
+  // Everything has passed: hide the banner entirely.
+  if (items.length === 0) return null
 
   return (
     <Box
@@ -194,7 +198,7 @@ export function HolidayBanner() {
               [COMPACT]: { paddingRight: '20px' },
             }}
           >
-            {holidayHours.map((item) => (
+            {items.map((item) => (
               <DateChip key={item.short} item={item} />
             ))}
           </Flex>
